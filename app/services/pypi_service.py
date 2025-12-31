@@ -61,16 +61,37 @@ def fetch_package_info(name):
         if res.status_code != 200:
             return None
 
-        info = res.json()["info"]
+        data = res.json()
+        info = data["info"]
 
         # Skip empty / broken packages
         if not info.get("summary") and not info.get("description"):
             return None
 
+        # Get latest version info
+        latest_version = info.get("version", "Unknown")
+        releases = data.get("releases", {})
+        if latest_version in releases and releases[latest_version]:
+            upload_time = releases[latest_version][0].get("upload_time", "")
+            if upload_time:
+                # Format date nicely
+                from datetime import datetime
+                try:
+                    dt = datetime.fromisoformat(upload_time.replace('Z', '+00:00'))
+                    upload_time = dt.strftime("%B %Y")
+                except:
+                    upload_time = ""
+        else:
+            upload_time = ""
+
         return {
             "name": info["name"],
+            "version": latest_version,
             "summary": info.get("summary") or "No summary provided.",
-            "description": (info.get("description") or "No description.")[:1500]
+            "description": (info.get("description") or "No description.")[:1500],
+            "author": info.get("author", "").strip() or None,
+            "license": info.get("license", "").strip() or None,
+            "upload_time": upload_time
         }
 
     except Exception:
