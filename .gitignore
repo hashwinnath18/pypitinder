@@ -1,0 +1,68 @@
+# ========================
+# Python
+# ========================
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.egg-info/
+.eggs/
+.env
+.venv/
+venv/
+
+# ========================
+# Kivy
+# ========================
+.kivy/
+*.kv~ 
+
+# ========================
+# SQLite / Local data
+# ========================
+*.db
+*.sqlite
+*.sqlite3
+
+# ========================
+# Buildozer / Android
+# ========================
+.buildozer/
+bin/
+*.apk
+*.aab
+*.keystore
+
+# ========================
+# Android build cache
+# ========================
+android/.gradle/
+android/.idea/
+android/local.properties
+
+# ========================
+# Linux / WSL
+# ========================
+*.log
+.cache/
+.tmp/
+
+# ========================
+# Windows
+# ========================
+Thumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+*.lnk
+
+# ========================
+# IDEs
+# ========================
+.vscode/
+.idea/
+*.iml
+
+# ========================
+# OS junk
+# ========================
+.DS_Store
